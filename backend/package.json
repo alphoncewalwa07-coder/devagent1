@@ -1,0 +1,47 @@
+{
+  "name": "devagent-backend",
+  "version": "1.0.0",
+  "description": "DevAgent Backend Microservices",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:gateway\" \"npm run dev:user\" \"npm run dev:project\" \"npm run dev:agent\" \"npm run dev:execution\" \"npm run dev:file\" \"npm run dev:notification\"",
+    "dev:gateway": "cd api-gateway && npm run dev",
+    "dev:user": "cd user-management && npm run dev",
+    "dev:project": "cd project-management && npm run dev",
+    "dev:agent": "cd agent-orchestration && npm run dev",
+    "dev:execution": "cd execution-engine && npm run dev",
+    "dev:file": "cd file-management && npm run dev",
+    "dev:notification": "cd notification-service && npm run dev",
+    "build": "npm run build:all",
+    "build:all": "concurrently \"npm run build:gateway\" \"npm run build:user\" \"npm run build:project\" \"npm run build:agent\" \"npm run build:execution\" \"npm run build:file\" \"npm run build:notification\"",
+    "build:gateway": "cd api-gateway && npm run build",
+    "build:user": "cd user-management && npm run build",
+    "build:project": "cd project-management && npm run build",
+    "build:agent": "cd agent-orchestration && npm run build",
+    "build:execution": "cd execution-engine && npm run build",
+    "build:file": "cd file-management && npm run build",
+    "build:notification": "cd notification-service && npm run build",
+    "test": "npm run test:all",
+    "test:all": "concurrently \"npm run test:gateway\" \"npm run test:user\" \"npm run test:project\" \"npm run test:agent\" \"npm run test:execution\" \"npm run test:file\" \"npm run test:notification\"",
+    "test:gateway": "cd api-gateway && npm test",
+    "test:user": "cd user-management && npm test",
+    "test:project": "cd project-management && npm test",
+    "test:agent": "cd agent-orchestration && npm test",
+    "test:execution": "cd execution-engine && npm test",
+    "test:file": "cd file-management && npm test",
+    "test:notification": "cd notification-service && npm test"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "workspaces": [
+    "api-gateway",
+    "user-management",
+    "project-management",
+    "agent-orchestration",
+    "execution-engine",
+    "file-management",
+    "notification-service",
+    "shared"
+  ]
+}
